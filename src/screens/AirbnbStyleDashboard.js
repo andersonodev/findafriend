@@ -12,7 +12,6 @@ import {
   Alert,
   Animated,
 } from 'react-native';
-import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 
@@ -275,18 +274,22 @@ const AirbnbStyleDashboard = ({ navigation }) => {
       <View style={styles.contentContainer}>
         {showMap ? (
           <View style={styles.mapContainer}>
-            <MapView
-              ref={mapRef}
-              style={styles.map}
-              provider={PROVIDER_GOOGLE}
-              region={mapRegion}
-              onRegionChangeComplete={setMapRegion}
-              showsUserLocation={true}
-              showsMyLocationButton={false}
-              customMapStyle={mapStyle}
-            >
-              {renderMapMarkers()}
-            </MapView>
+            {Platform.OS === 'web' ? (
+              <Text>Mapa não suportado na web ainda.</Text>
+            ) : (
+              <MapView
+                ref={mapRef}
+                style={styles.map}
+                provider={PROVIDER_GOOGLE}
+                region={mapRegion}
+                onRegionChangeComplete={setMapRegion}
+                showsUserLocation={true}
+                showsMyLocationButton={false}
+                customMapStyle={mapStyle}
+              >
+                {renderMapMarkers()}
+              </MapView>
+            )}
             
             {renderBottomCard()}
           </View>

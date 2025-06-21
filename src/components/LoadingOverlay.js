@@ -5,6 +5,7 @@ import {
   StyleSheet,
   Animated,
   Modal,
+  Platform,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -18,7 +19,7 @@ export default function LoadingOverlay({ visible, message = 'Carregando...' }) {
       // Animação de entrada
       Animated.spring(scaleAnim, {
         toValue: 1,
-        useNativeDriver: true,
+        useNativeDriver: Platform.OS !== 'web',
       }).start();
 
       // Animação de rotação contínua
@@ -26,7 +27,7 @@ export default function LoadingOverlay({ visible, message = 'Carregando...' }) {
         Animated.timing(rotateAnim, {
           toValue: 1,
           duration: 2000,
-          useNativeDriver: true,
+          useNativeDriver: Platform.OS !== 'web',
         }),
       );
       rotateAnimation.start();
@@ -38,7 +39,7 @@ export default function LoadingOverlay({ visible, message = 'Carregando...' }) {
       // Animação de saída
       Animated.spring(scaleAnim, {
         toValue: 0,
-        useNativeDriver: true,
+        useNativeDriver: Platform.OS !== 'web',
       }).start();
     }
   }, [visible]);

@@ -92,6 +92,13 @@ export const Colors = {
     verified: '#1976D2',
     star: '#FFD700',
   },
+  accent: {
+    yellow: '#FFD700',
+  },
+  // Cor de sombra padrão
+  shadow: {
+    color: '#000000',
+  },
 };
 
 // Tipografia - Sistema baseado no Airbnb

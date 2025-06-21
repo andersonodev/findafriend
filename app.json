@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "findafriend",
-    "slug": "findafriend",
+    "slug": "find-a-friend",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -16,8 +16,10 @@
       "supportsTablet": true,
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "Este app precisa da sua localização para encontrar Friends próximos e mostrar no mapa.",
-        "NSLocationAlwaysAndWhenInUseUsageDescription": "Este app precisa da sua localização para encontrar Friends próximos e mostrar no mapa."
-      }
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Este app precisa da sua localização para encontrar Friends próximos e mostrar no mapa.",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "bundleIdentifier": "com.andersonodev.findafriend"
     },
     "android": {
       "adaptiveIcon": {
@@ -37,6 +39,12 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "a0377f05-5571-4702-91b9-2a42de8efe83"
+      }
+    },
+    "owner": "andersonodev"
   }
 }

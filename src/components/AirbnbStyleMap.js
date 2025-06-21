@@ -9,8 +9,17 @@ import {
   ScrollView,
   Animated,
   PanResponder,
+  Platform,
 } from 'react-native';
-import MapView, { Marker, PROVIDER_GOOGLE, Region } from 'react-native-maps';
+
+let MapView, Marker, PROVIDER_GOOGLE, Region;
+if (Platform.OS !== 'web') {
+  const maps = require('react-native-maps');
+  MapView = maps.default;
+  Marker = maps.Marker;
+  PROVIDER_GOOGLE = maps.PROVIDER_GOOGLE;
+  Region = maps.Region;
+}
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Colors, Typography, Spacing, BorderRadius } from '../constants/Design';
@@ -196,26 +205,30 @@ const AirbnbStyleMap = ({
   return (
     <View style={[styles.container, style]}>
       {/* Mapa */}
-      <MapView
-        ref={mapRef}
-        style={styles.map}
-        provider={PROVIDER_GOOGLE}
-        region={region}
-        onRegionChangeComplete={(newRegion) => {
-          setRegion(newRegion);
-          onLocationChange && onLocationChange(newRegion);
-        }}
-        showsUserLocation={showUserLocation}
-        showsMyLocationButton={false}
-        showsCompass={false}
-        scrollEnabled={true}
-        zoomEnabled={true}
-        pitchEnabled={true}
-        rotateEnabled={true}
-        customMapStyle={mapStyle}
-      >
-        {friends.map(renderMarker)}
-      </MapView>
+      {Platform.OS === 'web' ? (
+        <Text>Mapa não suportado na web ainda.</Text>
+      ) : (
+        <MapView
+          ref={mapRef}
+          style={styles.map}
+          provider={PROVIDER_GOOGLE}
+          region={region}
+          onRegionChangeComplete={(newRegion) => {
+            setRegion(newRegion);
+            onLocationChange && onLocationChange(newRegion);
+          }}
+          showsUserLocation={showUserLocation}
+          showsMyLocationButton={false}
+          showsCompass={false}
+          scrollEnabled={true}
+          zoomEnabled={true}
+          pitchEnabled={true}
+          rotateEnabled={true}
+          customMapStyle={mapStyle}
+        >
+          {friends.map(renderMarker)}
+        </MapView>
+      )}
 
       {/* Controles do Mapa */}
       <View style={styles.mapControls}>
@@ -256,7 +269,7 @@ const AirbnbStyleMap = ({
             }}
             onScroll={Animated.event(
               [{ nativeEvent: { contentOffset: { x: mapAnimation } } }],
-              { useNativeDriver: true }
+              { useNativeDriver: Platform.OS !== 'web' }
             )}
           >
             {friends.map(renderFriendCard)}
