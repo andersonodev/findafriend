@@ -74,8 +74,8 @@ setup-mapa.sh                           # 🛠️ Script de configuração
 
 ### ✅ **Google Maps API**
 ```
-GOOGLE_MAPS_API_KEY="AIzaSyCfm8vcaUSpJHKQ2PLt4vUfTiz-ZlBXWnA"
-GOOGLE_PLACES_API_KEY="AIzaSyCfm8vcaUSpJHKQ2PLt4vUfTiz-ZlBXWnA"
+GOOGLE_MAPS_API_KEY="SUA_CHAVE_GOOGLE_AQUI"
+GOOGLE_PLACES_API_KEY="SUA_CHAVE_GOOGLE_AQUI"
 ```
 
 **As chaves foram integradas em:**
@@ -257,4 +257,4 @@ O Find a Friend agora oferece uma experiência de descoberta de Friends por loca
 ---
 
 *Implementado com ❤️ usando suas chaves Google Maps API*  
-*AIzaSyCfm8vcaUSpJHKQ2PLt4vUfTiz-ZlBXWnA*
+*SUA_CHAVE_GOOGLE_AQUI*
